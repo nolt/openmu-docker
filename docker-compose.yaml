@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18.3-trixie
+    image: postgres:18-trixie
     container_name: openmu-postgres
     restart: always
     networks:
@@ -45,7 +45,7 @@ services:
       - "${ADM_PORT:-8080}:8080" # Admin_Panel
 
   db-backup:
-    image: postgres:18.3-trixie
+    image: postgres:18-trixie
     container_name: openmu-db-backup
     restart: unless-stopped
     networks:
