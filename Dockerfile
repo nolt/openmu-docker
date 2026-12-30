@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS build
 
 RUN apk add --no-cache git ca-certificates
 
@@ -8,7 +8,7 @@ RUN git clone https://github.com/MUnique/OpenMU.git .
 WORKDIR /src/src/Startup/
 RUN dotnet publish MUnique.OpenMU.Startup.csproj -c Release -o /opt/openmu-server -p:ci=true
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-alpine
+FROM mcr.microsoft.com/dotnet/aspnet:11.0-alpine
 
 # tzdata: TZ env resolves real zones (server time, e.g. Europe/Warsaw);
 # icu-libs: full globalization; icu-data-full: locale data for every language -
